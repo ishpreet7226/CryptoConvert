@@ -1,0 +1,298 @@
+/* =========================================================
+   CryptoConvert — Login Page Styles
+   Theme: dark fintech, deep navy base with a gold/teal accent
+   ========================================================= */
+
+:root {
+  /* Color tokens */
+  --color-bg: #0b0f17;
+  --color-bg-grid: #121826;
+  --color-surface: #131a26;
+  --color-surface-border: #232c3d;
+  --color-text-primary: #eef2f7;
+  --color-text-secondary: #8a95a8;
+  --color-accent: #f0b429;       /* gold — crypto / value */
+  --color-accent-soft: rgba(240, 180, 41, 0.12);
+  --color-teal: #2dd4bf;         /* teal — secure / digital */
+  --color-error-bg: rgba(239, 68, 68, 0.12);
+  --color-error-border: #ef4444;
+  --color-error-text: #fca5a5;
+
+  /* Type */
+  --font-display: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --font-body: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --font-mono: 'Consolas', 'SFMono-Regular', monospace;
+
+  /* Layout */
+  --radius-lg: 16px;
+  --radius-md: 10px;
+  --radius-sm: 8px;
+  --shadow-card: 0 20px 60px rgba(0, 0, 0, 0.45);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--color-bg);
+  color: var(--color-text-primary);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---------- Page layout ---------- */
+
+.login-page {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  overflow: hidden;
+}
+
+/* Subtle ledger/grid backdrop to evoke a trading terminal */
+.bg-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(var(--color-bg-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--color-bg-grid) 1px, transparent 1px);
+  background-size: 42px 42px;
+  -webkit-mask-image: radial-gradient(circle at 50% 35%, black 0%, transparent 70%);
+          mask-image: radial-gradient(circle at 50% 35%, black 0%, transparent 70%);
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+/* ---------- Card ---------- */
+
+.login-card {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 400px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-surface-border);
+  border-radius: var(--radius-lg);
+  padding: 40px 36px 28px;
+  box-shadow: var(--shadow-card);
+}
+
+/* ---------- Brand header ---------- */
+
+.brand {
+  text-align: center;
+  margin-bottom: 28px;
+}
+
+.brand-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  margin-bottom: 14px;
+  border-radius: 50%;
+  background: var(--color-accent-soft);
+  border: 1px solid rgba(240, 180, 41, 0.35);
+  color: var(--color-accent);
+  font-size: 28px;
+  font-weight: 700;
+}
+
+.brand-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--color-text-primary);
+}
+
+.brand-subtitle {
+  margin: 6px 0 0;
+  font-size: 13.5px;
+  color: var(--color-text-secondary);
+}
+
+/* ---------- Form ---------- */
+
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.field label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-text-secondary);
+}
+
+.field input[type="text"],
+.field input[type="password"] {
+  width: 100%;
+  background: #0e141f;
+  border: 1px solid var(--color-surface-border);
+  border-radius: var(--radius-md);
+  padding: 12px 14px;
+  font-size: 14.5px;
+  color: var(--color-text-primary);
+  font-family: var(--font-body);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.field input::placeholder {
+  color: #5a6478;
+}
+
+.field input:focus-visible {
+  outline: none;
+  border-color: var(--color-teal);
+  box-shadow: 0 0 0 3px rgba(45, 212, 191, 0.18);
+}
+
+/* Mark fields invalid only after JS flags them */
+.field input.input-error {
+  border-color: var(--color-error-border);
+}
+
+.field input.input-error:focus-visible {
+  box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.18);
+}
+
+/* ---------- Password field + toggle ---------- */
+
+.password-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.password-wrapper input {
+  padding-right: 44px;
+}
+
+.toggle-password {
+  position: absolute;
+  right: 6px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  background: transparent;
+  border: none;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  font-size: 16px;
+  opacity: 0.75;
+  transition: opacity 0.15s ease, background-color 0.15s ease;
+}
+
+.toggle-password:hover {
+  opacity: 1;
+  background-color: rgba(255, 255, 255, 0.06);
+}
+
+.toggle-password:focus-visible {
+  outline: 2px solid var(--color-teal);
+  outline-offset: 2px;
+  opacity: 1;
+}
+
+/* ---------- Validation / error message area ---------- */
+
+.form-message {
+  font-size: 13px;
+  line-height: 1.4;
+  min-height: 0;
+}
+
+.form-message:empty {
+  display: none;
+}
+
+.form-message.is-visible {
+  display: block;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--color-error-bg);
+  border: 1px solid var(--color-error-border);
+  color: var(--color-error-text);
+}
+
+/* ---------- Submit button ---------- */
+
+.login-button {
+  margin-top: 6px;
+  width: 100%;
+  padding: 12px 16px;
+  border: none;
+  border-radius: var(--radius-md);
+  background: var(--color-accent);
+  color: #1a1304;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  transition: filter 0.15s ease, transform 0.1s ease;
+}
+
+.login-button:hover {
+  filter: brightness(1.08);
+}
+
+.login-button:active {
+  transform: translateY(1px);
+}
+
+.login-button:focus-visible {
+  outline: 2px solid var(--color-teal);
+  outline-offset: 2px;
+}
+
+/* ---------- Footer ---------- */
+
+.login-footer {
+  margin-top: 26px;
+  text-align: center;
+  font-size: 12px;
+  color: var(--color-text-secondary);
+}
+
+.login-footer p {
+  margin: 0;
+}
+
+/* ---------- Reduced motion ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .login-button,
+  .toggle-password,
+  .field input {
+    transition: none;
+  }
+}
+
+/* ---------- Small screens ---------- */
+
+@media (max-width: 420px) {
+  .login-card {
+    padding: 32px 22px 22px;
+  }
+}

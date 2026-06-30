@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CryptoConvert — Secure Login</title>
+  <link rel="stylesheet" href="CSS/style.css"> 
+</head>
+<body>
+
+  <main class="login-page">
+    <div class="bg-grid" aria-hidden="true"></div>
+
+    <section class="login-card" aria-labelledby="brand-title">
+
+      <header class="brand">
+        <div class="brand-icon" aria-hidden="true">◎</div>
+        <h1 id="brand-title" class="brand-title">CryptoConvert</h1>
+        <p class="brand-subtitle">Secure Crypto &amp; Currency Converter</p>
+      </header>
+
+      <form id="login-form" class="login-form" novalidate>
+
+        <!-- Live region for validation / error messages -->
+        <div id="form-message" class="form-message" role="alert" aria-live="assertive"></div>
+
+        <div class="field">
+          <label for="username">Username</label>
+          <input
+            type="text"
+            id="username"
+            name="username"
+            placeholder="Enter your username"
+            autocomplete="username"
+            required
+            aria-required="true"
+            aria-describedby="form-message"
+          >
+        </div>
+
+        <div class="field">
+          <label for="password">Password</label>
+          <div class="password-wrapper">
+            <input
+              type="password"
+              id="password"
+              name="password"
+              placeholder="Enter your password"
+              autocomplete="current-password"
+              required
+              aria-required="true"
+              aria-describedby="form-message"
+            >
+            <button
+              type="button"
+              id="toggle-password"
+              class="toggle-password"
+              aria-label="Show password"
+              aria-pressed="false"
+            >
+              <span class="toggle-icon" aria-hidden="true">👁️</span>
+            </button>
+          </div>
+        </div>
+
+        <button type="submit" class="login-button">
+          <span>Log In</span>
+        </button>
+
+      </form>
+
+      <footer class="login-footer">
+        <p>&copy; 2026 CryptoConvert</p>
+      </footer>
+
+    </section>
+  </main>
+
+  <script src="JS/login.js"></script>
+</body>
+</html>
