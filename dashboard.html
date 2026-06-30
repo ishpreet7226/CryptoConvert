@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CryptoConvert — Dashboard</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+
+  <!-- ===================== NAVBAR ===================== -->
+  <header class="navbar">
+    <div class="navbar-inner">
+      <div class="navbar-brand">
+        <img src="logo.png" alt="" class="navbar-logo" onerror="this.style.display='none'">
+        <span class="navbar-title">CryptoConvert</span>
+      </div>
+
+      <div class="navbar-user">
+        <span id="welcome-message" class="welcome-message">Welcome, User</span>
+        <button type="button" id="logout-btn" class="logout-button">Logout</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="dashboard">
+
+    <!-- ===================== HERO ===================== -->
+    <section class="hero">
+      <h1 class="hero-title">Crypto &amp; Currency Converter</h1>
+      <p class="hero-subtitle">Convert cryptocurrencies into fiat currencies using live market data.</p>
+    </section>
+
+    <!-- ===================== CONVERTER CARD ===================== -->
+    <section class="converter-card glass-card" aria-labelledby="converter-heading">
+      <h2 id="converter-heading" class="card-heading">Convert</h2>
+
+      <div class="converter-grid">
+
+        <div class="field">
+          <label for="amount">Amount</label>
+          <input
+            type="number"
+            id="amount"
+            name="amount"
+            placeholder="Enter amount"
+            min="0"
+            step="any"
+            inputmode="decimal"
+          >
+        </div>
+
+        <div class="field">
+          <label for="crypto-select">Cryptocurrency</label>
+          <select id="crypto-select" name="crypto-select">
+            <option value="BTC">Bitcoin (BTC)</option>
+            <option value="ETH">Ethereum (ETH)</option>
+            <option value="SOL">Solana (SOL)</option>
+            <option value="DOGE">Dogecoin (DOGE)</option>
+            <option value="XRP">Ripple (XRP)</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="currency-select">Currency</label>
+          <select id="currency-select" name="currency-select">
+            <option value="USD">USD — US Dollar</option>
+            <option value="INR">INR — Indian Rupee</option>
+            <option value="EUR">EUR — Euro</option>
+            <option value="GBP">GBP — British Pound</option>
+            <option value="JPY">JPY — Japanese Yen</option>
+          </select>
+        </div>
+
+      </div>
+
+      <div class="converter-actions">
+        <button type="button" id="convert-btn" class="btn btn-primary">Convert</button>
+        <button type="button" id="swap-btn" class="btn btn-secondary">
+          <span aria-hidden="true">⇄</span> Swap
+        </button>
+        <button type="button" id="favorite-btn" class="btn btn-ghost">
+          <span aria-hidden="true">★</span> Favorite
+        </button>
+      </div>
+    </section>
+
+    <!-- ===================== RESULT CARD ===================== -->
+    <section class="result-card glass-card" aria-labelledby="result-heading">
+      <h2 id="result-heading" class="card-heading">Result</h2>
+
+      <div class="result-grid">
+        <div class="result-item">
+          <span class="result-label">Exchange Rate</span>
+          <span class="result-value" id="exchange-rate">1 BTC = ₹91,20,000</span>
+        </div>
+
+        <div class="result-item">
+          <span class="result-label">Converted Amount</span>
+          <span class="result-value result-value-large" id="converted-amount">₹91,20,000</span>
+        </div>
+
+        <div class="result-item">
+          <span class="result-label">Last Updated</span>
+          <span class="result-value" id="last-updated">Just now</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== LIVE MARKET ===================== -->
+    <section class="market-section" aria-labelledby="market-heading">
+      <h2 id="market-heading" class="section-heading">Live Market</h2>
+
+      <div class="market-grid">
+
+        <article class="market-card glass-card">
+          <div class="market-card-top">
+            <span class="market-icon" aria-hidden="true">₿</span>
+            <span class="market-name">Bitcoin</span>
+          </div>
+          <p class="market-price">₹91,20,000</p>
+          <p class="market-change market-change-up">+2.4%</p>
+        </article>
+
+        <article class="market-card glass-card">
+          <div class="market-card-top">
+            <span class="market-icon" aria-hidden="true">Ξ</span>
+            <span class="market-name">Ethereum</span>
+          </div>
+          <p class="market-price">₹2,80,000</p>
+          <p class="market-change market-change-down">-0.5%</p>
+        </article>
+
+        <article class="market-card glass-card">
+          <div class="market-card-top">
+            <span class="market-icon" aria-hidden="true">◎</span>
+            <span class="market-name">Solana</span>
+          </div>
+          <p class="market-price">₹13,000</p>
+          <p class="market-change market-change-up">+5.1%</p>
+        </article>
+
+        <article class="market-card glass-card">
+          <div class="market-card-top">
+            <span class="market-icon" aria-hidden="true">Ð</span>
+            <span class="market-name">Dogecoin</span>
+          </div>
+          <p class="market-price">₹18</p>
+          <p class="market-change market-change-up">+0.8%</p>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ===================== FAVORITE PAIRS ===================== -->
+    <section class="favorites-section" aria-labelledby="favorites-heading">
+      <h2 id="favorites-heading" class="section-heading">Favorite Pairs</h2>
+
+      <ul class="favorites-list">
+        <li class="favorite-pill glass-card">
+          <span>BTC</span>
+          <span class="favorite-arrow" aria-hidden="true">→</span>
+          <span>INR</span>
+        </li>
+        <li class="favorite-pill glass-card">
+          <span>ETH</span>
+          <span class="favorite-arrow" aria-hidden="true">→</span>
+          <span>USD</span>
+        </li>
+        <li class="favorite-pill glass-card">
+          <span>SOL</span>
+          <span class="favorite-arrow" aria-hidden="true">→</span>
+          <span>EUR</span>
+        </li>
+      </ul>
+    </section>
+
+  </main>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="dashboard-footer">
+    <p>&copy; 2026 CryptoConvert</p>
+    <p class="footer-sub">Powered by CoinGecko API</p>
+  </footer>
+
+  <script src="js/dashboard.js"></script>
+</body>
+</html>
