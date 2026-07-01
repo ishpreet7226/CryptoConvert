@@ -114,47 +114,15 @@
 
     <!-- ===================== LIVE MARKET ===================== -->
     <section class="market-section" aria-labelledby="market-heading">
-      <h2 id="market-heading" class="section-heading">Live Market</h2>
-
-      <div class="market-grid">
-
-        <article class="market-card glass-card">
-          <div class="market-card-top">
-            <span class="market-icon" aria-hidden="true">₿</span>
-            <span class="market-name">Bitcoin</span>
-          </div>
-          <p class="market-price">₹91,20,000</p>
-          <p class="market-change market-change-up">+2.4%</p>
-        </article>
-
-        <article class="market-card glass-card">
-          <div class="market-card-top">
-            <span class="market-icon" aria-hidden="true">Ξ</span>
-            <span class="market-name">Ethereum</span>
-          </div>
-          <p class="market-price">₹2,80,000</p>
-          <p class="market-change market-change-down">-0.5%</p>
-        </article>
-
-        <article class="market-card glass-card">
-          <div class="market-card-top">
-            <span class="market-icon" aria-hidden="true">◎</span>
-            <span class="market-name">Solana</span>
-          </div>
-          <p class="market-price">₹13,000</p>
-          <p class="market-change market-change-up">+5.1%</p>
-        </article>
-
-        <article class="market-card glass-card">
-          <div class="market-card-top">
-            <span class="market-icon" aria-hidden="true">Ð</span>
-            <span class="market-name">Dogecoin</span>
-          </div>
-          <p class="market-price">₹18</p>
-          <p class="market-change market-change-up">+0.8%</p>
-        </article>
-
+      <div class="market-section-header">
+        <h2 id="market-heading" class="section-heading">Live Market</h2>
+        <span id="market-last-updated" class="market-last-updated"></span>
       </div>
+
+      <!-- Loading / error status for the market data fetch -->
+      <p id="market-status" class="market-status" role="status" aria-live="polite">Loading market data...</p>
+
+      <div class="market-grid" id="market-grid"></div>
     </section>
 
     <!-- ===================== FAVORITE PAIRS ===================== -->

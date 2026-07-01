@@ -378,6 +378,34 @@ ul {
   animation-delay: 0.15s;
 }
 
+.market-section-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.market-last-updated {
+  font-size: 12.5px;
+  color: var(--color-text-muted);
+}
+
+.market-status {
+  margin: 0 0 16px;
+  font-size: 13.5px;
+  color: var(--color-text-secondary);
+}
+
+.market-status.is-error {
+  color: var(--color-down);
+}
+
+.market-status.is-hidden {
+  display: none;
+}
+
 .market-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -411,6 +439,17 @@ ul {
   background: rgba(255, 255, 255, 0.08);
   font-size: 16px;
   font-weight: 700;
+}
+
+.market-icon-img {
+  object-fit: cover;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.market-symbol {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--color-text-muted);
 }
 
 .market-name {
