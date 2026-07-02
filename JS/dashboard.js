@@ -55,6 +55,19 @@ document.addEventListener('DOMContentLoaded', () => {
   const marketLastUpdated = document.getElementById('market-last-updated');
   const cryptoSelect = document.getElementById('crypto-select');
 
+  const amountInput = document.getElementById("amount");
+  const currencySelect = document.getElementById("currency-select");
+  const convertBtn = document.getElementById("convert-btn");
+  const swapBtn = document.getElementById("swap-btn");
+  const favoriteBtn = document.getElementById("favorite-btn");
+  const favoritesList = document.getElementById("favorites-list");
+
+  const exchangeRate = document.getElementById("exchange-rate");
+  const convertedAmount = document.getElementById("converted-amount");
+  const lastUpdated = document.getElementById("last-updated");
+
+  let chartInstance = null; // For Chart.js
+
   /**
    * Format a number as Indian Rupees, matching the placeholder
    * style already used elsewhere on the dashboard (₹ symbol).
@@ -110,7 +123,7 @@ document.addEventListener('DOMContentLoaded', () => {
     cryptoSelect.innerHTML = coins
       .map(
         (coin) =>
-          `<option value="${coin.symbol.toUpperCase()}">${coin.name} (${coin.symbol.toUpperCase()})</option>`
+          `<option value="${coin.id}" data-symbol="${coin.symbol.toUpperCase()}">${coin.name} (${coin.symbol.toUpperCase()})</option>`
       )
       .join('');
   };
@@ -177,7 +190,200 @@ document.addEventListener('DOMContentLoaded', () => {
   // Initial fetch on page load.
   loadMarketData();
 
+  async function convertCrypto() {
+
+    const amount = parseFloat(amountInput.value);
+
+    if (isNaN(amount) || amount <= 0) {
+      alert("Please enter a valid amount.");
+      return;
+    }
+
+    const crypto = cryptoSelect.value;
+    const currency = currencySelect.value;
+
+    try {
+
+      const url =
+        `https://api.coingecko.com/api/v3/simple/price?ids=${crypto}&vs_currencies=${currency}`;
+
+      const response = await fetch(url);
+
+      if (!response.ok) {
+        throw new Error("Failed to fetch exchange rate.");
+      }
+
+      const data = await response.json();
+
+      const rate = data[crypto][currency];
+
+      const result = amount * rate;
+
+      exchangeRate.textContent =
+        `1 ${crypto.toUpperCase()} = ${new Intl.NumberFormat(
+          "en-IN",
+          {
+            style: "currency",
+            currency: currency.toUpperCase()
+          }
+        ).format(rate)}`;
+
+      convertedAmount.textContent =
+        new Intl.NumberFormat(
+          "en-IN",
+          {
+            style: "currency",
+            currency: currency.toUpperCase()
+          }
+        ).format(result);
+
+      lastUpdated.textContent =
+        new Date().toLocaleTimeString();
+
+      // Fetch and draw historical chart data
+      await drawChart(crypto, currency);
+
+    }
+    catch (error) {
+
+      console.error(error);
+
+      alert("Unable to fetch exchange rate.");
+
+    }
+
+  }
+
+  // --- Favorites Logic ---
+  const loadFavorites = () => {
+    const favs = JSON.parse(localStorage.getItem('favorites')) || [];
+    renderFavorites(favs);
+  };
+
+  const saveFavorite = () => {
+    const cryptoId = cryptoSelect.value;
+    const cryptoSymbol = cryptoSelect.options[cryptoSelect.selectedIndex]?.dataset.symbol || cryptoId.toUpperCase();
+    const currency = currencySelect.value.toUpperCase();
+
+    let favs = JSON.parse(localStorage.getItem('favorites')) || [];
+    const newFav = { cryptoId, cryptoSymbol, currency };
+
+    // Check if already exists
+    if (!favs.some(f => f.cryptoId === cryptoId && f.currency === currency)) {
+      favs.push(newFav);
+      localStorage.setItem('favorites', JSON.stringify(favs));
+      renderFavorites(favs);
+    } else {
+      alert("This pair is already in your favorites.");
+    }
+  };
+
+  const renderFavorites = (favs) => {
+    if (!favoritesList) return;
+    favoritesList.innerHTML = favs.map(fav => `
+      <li class="favorite-pill glass-card" style="cursor:pointer;" data-crypto="${fav.cryptoId}" data-currency="${fav.currency}">
+        <span>${fav.cryptoSymbol}</span>
+        <span class="favorite-arrow" aria-hidden="true">→</span>
+        <span>${fav.currency}</span>
+      </li>
+    `).join('');
+
+    // Add click listeners to apply favorite
+    favoritesList.querySelectorAll('.favorite-pill').forEach(pill => {
+      pill.addEventListener('click', () => {
+        cryptoSelect.value = pill.dataset.crypto;
+        currencySelect.value = pill.dataset.currency.toLowerCase();
+        // Trigger conversion automatically if amount exists
+        if (amountInput.value) convertCrypto();
+      });
+    });
+  };
+
+  if (favoriteBtn) {
+    favoriteBtn.addEventListener('click', saveFavorite);
+  }
+
+  // Initial load
+  loadFavorites();
+
+  // --- Chart.js Logic ---
+  const drawChart = async (cryptoId, currency) => {
+    try {
+      const url = `https://api.coingecko.com/api/v3/coins/${cryptoId}/market_chart?vs_currency=${currency}&days=7`;
+      const response = await fetch(url);
+      if (!response.ok) throw new Error("Failed to fetch chart data");
+
+      const data = await response.json();
+      const prices = data.prices;
+
+      const labels = prices.map(p => {
+        const date = new Date(p[0]);
+        return `${date.getMonth() + 1}/${date.getDate()}`;
+      });
+      const dataPoints = prices.map(p => p[1]);
+
+      const ctx = document.getElementById('historyChart');
+      if (!ctx) return;
+
+      if (chartInstance) {
+        chartInstance.destroy();
+      }
+
+      chartInstance = new Chart(ctx, {
+        type: 'line',
+        data: {
+          labels: labels,
+          datasets: [{
+            label: `${cryptoId.toUpperCase()} Price in ${currency.toUpperCase()} (7 Days)`,
+            data: dataPoints,
+            borderColor: '#3b82f6',
+            backgroundColor: 'rgba(59, 130, 246, 0.1)',
+            borderWidth: 2,
+            fill: true,
+            tension: 0.1,
+            pointRadius: 0,
+            pointHoverRadius: 4
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          interaction: {
+            mode: 'index',
+            intersect: false,
+          },
+          plugins: {
+            legend: {
+              labels: { color: '#f8fafc' }
+            }
+          },
+          scales: {
+            x: {
+              ticks: { color: '#94a3b8', maxTicksLimit: 7 },
+              grid: { color: 'rgba(255, 255, 255, 0.1)' }
+            },
+            y: {
+              ticks: { color: '#94a3b8' },
+              grid: { color: 'rgba(255, 255, 255, 0.1)' }
+            }
+          }
+        }
+      });
+    } catch (err) {
+      console.error(err);
+    }
+  };
+
+  // --- Swap Logic ---
+  if (swapBtn) {
+    swapBtn.addEventListener('click', () => {
+      alert("Swap feature currently disabled for differing asset types (crypto vs fiat).");
+    });
+  }
+
   // Auto-refresh every 60 seconds.
   setInterval(loadMarketData, REFRESH_INTERVAL_MS);
+
+  convertBtn.addEventListener("click", convertCrypto);
 
 });

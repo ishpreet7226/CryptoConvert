@@ -10,6 +10,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="css/dashboard.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
 <body>
 
@@ -58,22 +59,22 @@
         <div class="field">
           <label for="crypto-select">Cryptocurrency</label>
           <select id="crypto-select" name="crypto-select">
-            <option value="BTC">Bitcoin (BTC)</option>
-            <option value="ETH">Ethereum (ETH)</option>
-            <option value="SOL">Solana (SOL)</option>
-            <option value="DOGE">Dogecoin (DOGE)</option>
-            <option value="XRP">Ripple (XRP)</option>
+            <option value="bitcoin">Bitcoin (BTC)</option>
+            <option value="ethereum">Ethereum (ETH)</option>
+            <option value="solana">Solana (SOL)</option>
+            <option value="dogecoin">Dogecoin (DOGE)</option>
+            <option value="ripple">Ripple (XRP)</option>
           </select>
         </div>
 
         <div class="field">
           <label for="currency-select">Currency</label>
           <select id="currency-select" name="currency-select">
-            <option value="USD">USD — US Dollar</option>
-            <option value="INR">INR — Indian Rupee</option>
-            <option value="EUR">EUR — Euro</option>
-            <option value="GBP">GBP — British Pound</option>
-            <option value="JPY">JPY — Japanese Yen</option>
+            <option value="usd">USD — US Dollar</option>
+            <option value="inr">INR — Indian Rupee</option>
+            <option value="eur">EUR — Euro</option>
+            <option value="gbp">GBP — British Pound</option>
+            <option value="jpy">JPY — Japanese Yen</option>
           </select>
         </div>
 
@@ -110,6 +111,11 @@
           <span class="result-value" id="last-updated">Just now</span>
         </div>
       </div>
+      
+      <!-- Chart.js Canvas -->
+      <div class="chart-container" style="position: relative; height:30vh; width:100%; margin-top: 1.5rem;">
+        <canvas id="historyChart"></canvas>
+      </div>
     </section>
 
     <!-- ===================== LIVE MARKET ===================== -->
@@ -129,22 +135,8 @@
     <section class="favorites-section" aria-labelledby="favorites-heading">
       <h2 id="favorites-heading" class="section-heading">Favorite Pairs</h2>
 
-      <ul class="favorites-list">
-        <li class="favorite-pill glass-card">
-          <span>BTC</span>
-          <span class="favorite-arrow" aria-hidden="true">→</span>
-          <span>INR</span>
-        </li>
-        <li class="favorite-pill glass-card">
-          <span>ETH</span>
-          <span class="favorite-arrow" aria-hidden="true">→</span>
-          <span>USD</span>
-        </li>
-        <li class="favorite-pill glass-card">
-          <span>SOL</span>
-          <span class="favorite-arrow" aria-hidden="true">→</span>
-          <span>EUR</span>
-        </li>
+      <ul class="favorites-list" id="favorites-list">
+        <!-- Favorites will be dynamically inserted here -->
       </ul>
     </section>
 
